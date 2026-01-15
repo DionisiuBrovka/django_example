@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: #b9f7ed;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    {% include "header.html" %}
+    <main>
+        <a href="/catalog/">Назад</a>
+        <hr>
+        <p>Это список диванов</p>
+
+
+        {% for divan in divans %}
+        <h3>{{divan.name}}</h3>
+        <p>Цена: {{divan.price}}</p>
+        <a href="/catalog/divan/{{divan.pk}}">К товару</a>
+        <hr>
+
+        {% endfor %}
+
+
+        <h2>{{time}}</h2>
+
+    </main>
+    <footer>
+        <p>&copy; 2024 Catalog Inc.</p>
+    </footer>
+</body>
+
+</html>
